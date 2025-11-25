@@ -1,0 +1,9 @@
+torch
+torchvision
+numpy
+pillow
+matplotlib
+tqdm
+scikit-image
+requests
+opencv-python
