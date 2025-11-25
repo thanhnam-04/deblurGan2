@@ -246,23 +246,30 @@ def deblur_image(source, save_path="output_deblur.png"):
     deblurred_resized = cv2.resize(deblurred_img, (w, h), interpolation=cv2.INTER_CUBIC)
     deblurred_img_pil = Image.fromarray(deblurred_resized)
 
-    # --- 5️⃣ Lưu ảnh ---
+    output_dir = "output_images"
+    os.makedirs(output_dir, exist_ok=True)
+    # Tạo đường dẫn đầy đủ cho file
+    file_name = "deblurred.png"  
+    save_path = os.path.join(output_dir, file_name)
+
     deblurred_img_pil.save(save_path)
-    print(f"✅ Ảnh đã được khử mờ và lưu tại: {save_path}")
+    print(f"Ảnh đã được khử mờ và lưu tại: {save_path}")
 
-    # --- 6️⃣ Hiển thị ---
-    plt.figure(figsize=(10, 5))
-    plt.subplot(1, 2, 1)
-    plt.imshow(blur_img)
-    plt.title("Ảnh mờ (Blur)")
-    plt.axis("off")
+    return save_path
 
-    plt.subplot(1, 2, 2)
-    plt.imshow(deblurred_img_pil)
-    plt.title("Ảnh sau khử mờ (Deblurred)")
-    plt.axis("off")
+    # # --- 6️⃣ Hiển thị ---
+    # plt.figure(figsize=(10, 5))
+    # plt.subplot(1, 2, 1)
+    # plt.imshow(blur_img)
+    # plt.title("Ảnh mờ (Blur)")
+    # plt.axis("off")
 
-    plt.show()
+    # plt.subplot(1, 2, 2)
+    # plt.imshow(deblurred_img_pil)
+    # plt.title("Ảnh sau khử mờ (Deblurred)")
+    # plt.axis("off")
+
+    # plt.show()
 
 # ==================== EXAMPLE USAGE ====================
 if __name__ == "__main__":
